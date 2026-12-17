@@ -1,43 +1,249 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Home</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <header>
-        <section class="profile">
-            <img src="afbeeldingen/pfp.jpg" alt="Profiel foto">
-        </section>
-        <h1>Portfolio</h1>
-        <button id="darkModeToggle">🌙 Dark mode</button>
-    </header>
-    <nav>
-        <section class="hamburger-toggle">&#9776;</section>
-        <ul class="hamburger">
-            <li><a href="about.html">Personal info</a></li>
-            <li><a href="knowledge.html">Knowledge & Skills</a></li>
-            <li><a href="courses.html">Courses</a></li>
-            <li><a href="work-expirience.html">Work experience</a></li>
-            <li><a href="projects.html">Projectes</a></li>
-            <li><a href="coding-expirience.html">Coding experience</a></li>
-          </ul>
-      </nav>
-    <main>
-        <h2>Welcome to my portfolio</h2>
-        <p>This website is a reflection of my journey — showcasing who I am, the work I’ve done, the experience I’ve gained, and the coding skills I’ve developed along the way.</p>
-    </main>
-    <footer>
-        <h2>Contact info</h2>
-        <p>
-            Mail: elwin.mulder@gmail.com <br>
-            Github: <a href="https://github.com/ElwinMulder" target="_blank">github.com/ElwinMulder</a> <br>
-            Linkedin: <a href="https://www.linkedin.com/in/elwin-mulder-9a9042354/" target="_blank">Elwin Mulder</a>
-        </p>
-    </footer>
-    <script src="script.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}#menu[hidden]{display:none}</style>
+<title>Portfolio Elwin Mulder</title>
+<meta name="claude:search" content="Interactief voorbeeldportfolio van een softwareontwikkelaar in de vorm van een computerbureaublad in de stijl van begin jaren 2000, in het Nederlands. Bezoekers slepen een sleutel, typen in een terminal en sluiten kabels aan om onderdelen vrij te spelen.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<style>
+/* indeling: retro bureaublad met vaste lichte stijl */
+:root{color-scheme:light;--bg:#fff;--fg:#000;--face:#c0c0c0;--line:#808080;--accent:#000080;--desk:#008080;--hi:#ffffe1;
+--b:Tahoma,Verdana,'DejaVu Sans',sans-serif;--m:'VT323','Courier New',monospace;
+--uit:inset -1px -1px #000,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;
+--in:inset -1px -1px #fff,inset 1px 1px #000,inset -2px -2px #dfdfdf,inset 2px 2px #808080}
+html,body{height:100%;overflow:hidden}
+body{background:var(--desk);color:var(--fg);font:13px/1.5 var(--b)}
+*{box-sizing:border-box}
+button,input{font:inherit;color:inherit}
+button{border:0;border-radius:0;background:var(--face);box-shadow:var(--uit);padding:5px 12px;cursor:pointer}
+button:active,button[aria-pressed="true"]{box-shadow:var(--in)}
+button:disabled{color:var(--line);cursor:default}
+:focus-visible{outline:1px dotted #000;outline-offset:-4px}
+#desk{position:relative;height:100%;background:var(--desk) center/cover no-repeat;image-rendering:pixelated;overflow:hidden}
+#desk>*{image-rendering:auto}
+.ic span{text-shadow:1px 1px 2px #000}
+.win.max{left:0!important;top:0!important;width:100%;height:calc(100% - 36px);max-height:none}
+#uit{position:absolute;inset:0;z-index:9800;background:#000;color:#ffb000;display:grid;place-content:center;gap:16px;justify-items:center;text-align:center;font:26px var(--m);padding:16px}
+#icons{position:absolute;inset:8px 8px 44px;display:flex;flex-flow:column wrap;align-content:flex-start;gap:6px}
+.ic,.ic:active{width:84px;background:none;box-shadow:none;color:#fff;padding:5px 2px;text-align:center;touch-action:none;user-select:none;overflow-wrap:anywhere}
+.ic svg{display:block;margin:0 auto 4px;width:40px;height:40px}
+.ic:focus-visible span,.ic:hover span,.ic.held span{background:var(--accent);outline:1px dotted #fff}
+.ic:focus-visible{outline:none}
+.win{position:absolute;width:min(420px,calc(100% - 16px));max-height:calc(100% - 52px);display:flex;flex-direction:column;background:var(--face);box-shadow:var(--uit);padding:3px}
+.kop{display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:700;padding:2px 2px 2px 6px;cursor:move;touch-action:none;user-select:none}
+.kop div{display:flex;gap:2px}.kop button{color:#000;padding:0;width:20px;height:18px;line-height:16px;font-weight:700}
+.kop button:focus-visible{outline-offset:-3px}
+.in{margin-top:3px;background:var(--face);padding:12px;overflow:auto;display:flex;flex-direction:column;gap:10px;min-height:0}
+.in p{margin:0}.in>*{flex-shrink:0}
+#bar{position:absolute;left:0;right:0;bottom:0;height:36px;background:var(--face);box-shadow:inset 0 1px #dfdfdf,inset 0 2px #fff;display:flex;align-items:center;gap:4px;padding:2px max(3px,env(safe-area-inset-right,0px)) 0 max(3px,env(safe-area-inset-left,0px));z-index:9000}
+#bar button{height:28px;padding:0 8px;white-space:nowrap}
+#start{display:flex;align-items:center;gap:5px;font-weight:700}#start svg{width:18px;height:18px}
+#taken{flex:1;min-width:0;display:flex;gap:3px;overflow:hidden}
+#bar #taken button{flex:0 1 130px;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left}
+#tray{box-shadow:var(--in);height:26px;padding:0 8px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+#menu{position:absolute;left:2px;bottom:36px;z-index:9100;background:var(--face);box-shadow:var(--uit);padding:3px;display:flex;width:210px}
+#menu b{writing-mode:vertical-rl;transform:rotate(180deg);background:linear-gradient(#1084d0,#000080);color:#fff;padding:8px 3px;font-size:15px}
+#menu div{flex:1;display:flex;flex-direction:column}
+#menu button{box-shadow:none;text-align:left;padding:8px 10px}
+#menu button:hover,#menu button:focus-visible{background:var(--accent);color:#fff}
+#toast{position:absolute;right:8px;bottom:44px;background:var(--hi);border:1px solid #000;box-shadow:2px 2px #0006;padding:8px 12px;z-index:9600;max-width:min(320px,calc(100% - 16px))}
+.term{background:#000;color:#c0c0c0;box-shadow:var(--in);font:17px/1.25 var(--m);padding:8px}
+#out{height:190px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.term input{width:100%;background:none;border:0;border-top:1px solid #555;font:18px var(--m);color:inherit;padding-top:4px}
+.wires{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+canvas{width:100%;background:#fff;box-shadow:var(--in);padding:2px;cursor:crosshair}
+.uit{font:17px/1.3 var(--m);white-space:pre-wrap;background:#fff;box-shadow:var(--in);padding:8px 10px}
+.sl{display:grid}
+/* glanzende stijl van begin jaren 2000, eigen kleuren: petrol en oranje */
+:root{--face:#f1eee6;--accent:#0b6e78;--line:#8aa6a8;--desk:#06566b;--b:Tahoma,'Segoe UI',Verdana,sans-serif}
+#desk{image-rendering:auto}
+button{border:1px solid #6f8f93;border-radius:4px;background:linear-gradient(#fff,#e3ded0);box-shadow:none}
+button:hover{box-shadow:inset 0 0 0 2px #ffc46b}
+button:active,button[aria-pressed="true"]{background:#d5cfbd;box-shadow:inset 1px 1px 3px #0005}
+.win{background:#0b7c86;box-shadow:0 8px 24px #0007;border-radius:9px 9px 3px 3px;padding:3px}
+.win.max{border-radius:0}
+.kop{background:linear-gradient(#3fc0c4,#0b7c86 25%,#08666f 80%,#0e8a92);padding:3px 3px 6px 7px;text-shadow:1px 1px 1px #0008}
+.kop button{width:22px;height:22px;line-height:18px;border:1px solid #fff;border-radius:5px;color:#fff;background:linear-gradient(135deg,#5cc8cc,#0a5b63)}
+.kop button:last-child{background:linear-gradient(135deg,#f08a6a,#a62a1c)}
+.in{margin-top:0;background:var(--face)}
+.term,.uit,canvas{box-shadow:none;border:1px solid #6f8f93}
+#bar{height:40px;padding-left:0;background:linear-gradient(#4aa9b2,#14707c 12%,#0f5f6b 85%,#0a4751);box-shadow:none;color:#fff}
+#bar button{height:30px;color:#fff;border-color:#0006;background:linear-gradient(#3b98a3,#176d79)}
+#bar #start{height:40px;margin-right:6px;padding:0 20px 0 12px;border:0;border-radius:0 16px 16px 0;font:italic 700 19px var(--b);background:linear-gradient(#ffc56a,#ee8a1e 20%,#d96c0a 80%,#b25604);text-shadow:1px 1px 2px #0008}
+#bar #snel{display:flex;gap:2px}#bar #snel button{width:30px;padding:0;background:none;border:0}#snel svg{width:22px;height:22px;display:block;margin:auto}
+#tray{box-shadow:inset 1px 0 0 #7fd0d6;border-radius:0;height:40px;margin-bottom:2px;background:#1b8591}
+#menu{bottom:40px;left:0;background:#fff;color:#000;border:3px solid #0b7c86;border-radius:8px 8px 0 0;box-shadow:4px 0 16px #0006}
+#menu b{background:linear-gradient(#0b7c86,#073f47)}
+#menu button{background:none;border:0;color:#000}#menu button:hover,#menu button:focus-visible{background:var(--accent);color:#fff}
+.win.max{height:calc(100% - 40px)}.win{max-height:calc(100% - 56px)}
+#icons{inset:8px 8px 48px}
+.ic,.ic:active,.ic:hover{border:0;background:none;box-shadow:none}
+.ic svg{width:44px;height:44px;filter:drop-shadow(1px 2px 2px #0008)}
+.ic[data-n="Prullenbak"]{position:absolute;right:0;bottom:0}
+#toast{bottom:130px;border-radius:8px}
+</style>
+<div id="desk">
+ <div id="icons"></div>
+ <div id="menu" hidden><b>Elwin OS</b><div id="items"></div></div>
+ <div id="bar"><button id="start" aria-expanded="false">start</button><div id="snel"></div><div id="taken"></div><div id="tray"><span id="prog"></span><span id="clock"></span></div></div>
+ <div id="toast" role="status" hidden></div>
+ <div id="uit" hidden><span>Je kunt de computer nu veilig uitschakelen.</span><button id="aan">Weer aanzetten</button></div>
+</div>
+<script>
+const email="elwin@voorbeeld.nl";
+const projects=[
+ {naam:"Fietsroute planner",tekst:"Plant routes langs rustige wegen en toont het hoogteprofiel.",tags:["React","TypeScript","PostgreSQL"],meer:"Uitdaging: routes berekenen zonder te wachten. Oplossing: veelgebruikte trajecten vooraf berekenen."},
+ {naam:"Voorraad API",tekst:"REST API die de voorraad van meerdere winkels gelijk houdt.",tags:["Node.js","PostgreSQL","Docker"],meer:"Uitdaging: twee kassa's verkopen tegelijk het laatste artikel. Oplossing: transacties met vergrendeling per rij."},
+ {naam:"Studieplanner",tekst:"Verdeelt tentamenstof over de dagen die je nog hebt.",tags:["React","TypeScript"],meer:"Uitdaging: een planning die meeschuift als je een dag overslaat. Oplossing: elke ochtend opnieuw verdelen."},
+ {naam:"Deploybot",tekst:"Zet een nieuwe versie live vanuit een chatbericht.",tags:["Python","Docker"],meer:"Uitdaging: veilig terugdraaien. Oplossing: de vorige versie blijft klaarstaan tot de controles slagen."}
+];
+const jobs=[
+ ["2024 – nu","Full-stack developer, Voorbeeld BV","Bouw en onderhoud van het klantportaal. Testtijd teruggebracht door tests parallel te draaien."],
+ ["2022 – 2024","Junior developer, Studio Proef","Websites en koppelingen voor kleine bedrijven."],
+ ["2018 – 2022","HBO-ICT, software development","Afgestudeerd op een planningssysteem voor vrijwilligers."]
+];
+const $=id=>document.getElementById(id);
+function el(t,txt,cls){const e=document.createElement(t);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
+// ===== MINI-DEMO'S (zelfde volgorde als de projecten) =====
+function btn(label,fn){const b=el("button",label);b.type="button";b.onclick=fn;return b}
+function row(...k){const r=el("div",null,"row");r.append(...k);return r}
+function uit(){const o=el("div",null,"uit");o.setAttribute("aria-live","polite");return o}
+function slider(label,min,max,val){const l=el("label",null,"sl"),s=el("span"),i=el("input");Object.assign(i,{type:"range",min,max,value:val});const t=()=>s.textContent=label+": "+i.value;i.addEventListener("input",t);t();l.append(s,i);return [l,i]}
+const demos=[
+ box=>{ // route tekenen
+  const c=el("canvas"),o=uit();c.width=600;c.height=260;let pts=[];
+  c.setAttribute("aria-label","Kaart: klik om routepunten te plaatsen");
+  const x=c.getContext("2d");
+  function draw(){const css=getComputedStyle(document.documentElement),kleur=css.getPropertyValue("--accent");x.clearRect(0,0,600,260);
+   x.strokeStyle=css.getPropertyValue("--line");x.lineWidth=1;for(let i=40;i<600;i+=40){x.beginPath();x.moveTo(i,0);x.lineTo(i,260);x.moveTo(0,i);x.lineTo(600,i);x.stroke()}
+   x.strokeStyle=x.fillStyle=kleur;x.lineWidth=4;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.stroke();
+   pts.forEach(p=>{x.beginPath();x.arc(...p,7,0,7);x.fill()});
+   const km=pts.slice(1).reduce((s,p,i)=>s+Math.hypot(p[0]-pts[i][0],p[1]-pts[i][1]),0)/50;
+   o.textContent=pts.length<2?"Klik op de kaart om een route te tekenen.":km.toFixed(1)+" km, ongeveer "+Math.round(km/18*60)+" min fietsen"}
+  c.onclick=e=>{const r=c.getBoundingClientRect();pts.push([(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*260/r.height]);draw()};
+  box.append(c,o,row(btn("Willekeurig punt",()=>{pts.push([20+Math.random()*560,20+Math.random()*220]);draw()}),btn("Wis",()=>{pts=[];draw()})));draw()},
+ box=>{ // twee kassa's, een artikel
+  const l=el("label"),chk=el("input"),o=uit();chk.type="checkbox";l.append(chk," Vergrendeling aan");
+  o.textContent="Voorraad: 1. Twee kassa's verkopen tegelijk.";
+  box.append(l,row(btn("Verkoop tegelijk",()=>{o.textContent=chk.checked?"Kassa A: verkocht\nKassa B: geweigerd, uitverkocht\nVoorraad: 0 ✓":"Kassa A: verkocht\nKassa B: verkocht\nVoorraad: -1, dat klopt niet!"})),o)},
+ box=>{ // studieplanning
+  const [l1,a]=slider("Hoofdstukken",1,30,12),[l2,d]=slider("Dagen tot tentamen",1,14,6),o=uit();let over=0;
+  function plan(){const n=Math.max(1,d.value-over),h=+a.value;o.textContent=(over?over+" dag(en) overgeslagen. ":"")+"Nog "+n+" dag(en):\n"+Array.from({length:n},(_,i)=>"dag "+(i+1)+"  "+"■".repeat(Math.floor(h/n)+(i<h%n?1:0))).join("\n")}
+  a.addEventListener("input",plan);d.addEventListener("input",()=>{over=0;plan()});
+  box.append(l1,l2,row(btn("Sla een dag over",()=>{if(over<d.value-1)over++;plan()})),o);plan()},
+ box=>{ // deploy met terugdraaien
+  const l=el("label"),chk=el("input"),o=uit();chk.type="checkbox";l.append(chk," Laat de test mislukken");let live=1;
+  o.textContent="Versie 1 staat live.";
+  const go=btn("/deploy",()=>{go.disabled=true;const fout=chk.checked,nieuw=live+1;
+   const stappen=["Bouwen van versie "+nieuw+"...","Testen...",fout?"Test mislukt. Versie "+live+" blijft live.":"Test geslaagd. Versie "+nieuw+" staat live ✓"];
+   o.textContent="";stappen.forEach((s,i)=>setTimeout(()=>{o.textContent+=s+"\n";if(i===2){if(!fout)live=nieuw;go.disabled=false}},i*800))});
+  box.append(l,row(go),o)}
+];
 
-</body>
-</html>
+const IC={
+doc:["#7db8ff","#2a63b8",'<path d="M15 10h13l7 7v21H15z" fill="#fff"/><path d="M19 22h12M19 27h12M19 32h8" stroke="#2a63b8" stroke-width="2"/>'],
+wie:["#ffb47a","#c9531d",'<circle cx="24" cy="18" r="8" fill="#fff"/><path d="M10 39c2-16 26-16 28 0z" fill="#fff"/>'],
+map:["#ffe27a","#d99a06",'<path d="M9 14h12l4 5h14v18H9z" fill="#fff"/>'],
+slot:["#c3cad1","#5d6b78",'<path d="M17 22v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#fff" stroke-width="4"/><rect x="12" y="22" width="24" height="17" rx="3" fill="#fff"/>'],
+term:["#5a6472","#11151c",'<path d="M13 16l8 7-8 7M24 33h12" fill="none" stroke="#7dffa1" stroke-width="4"/>'],
+bak:["#9fe0c4","#1f8a68",'<path d="M13 15h22M20 15v-4h8v4M16 19l2 20h12l2-20" fill="none" stroke="#fff" stroke-width="3.5"/>'],
+net:["#6fd6ea","#08778f",'<circle cx="24" cy="24" r="14" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="24" cy="24" rx="6" ry="14" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 24h28" stroke="#fff" stroke-width="2"/>'],
+mail:["#ff9db0","#b92d55",'<rect x="9" y="14" width="30" height="21" rx="2" fill="#fff"/><path d="M10 16l14 11 14-11" fill="none" stroke="#b92d55" stroke-width="2.5"/>'],
+sleutel:["#ffd36b","#b97708",'<circle cx="17" cy="24" r="7" fill="none" stroke="#fff" stroke-width="4"/><path d="M24 24h15M33 24v7M39 24v6" stroke="#fff" stroke-width="4"/>'],
+loop:["#c3a6ff","#5b35b5",'<path d="M11 37V27M20 37V20M29 37V24M38 37V12" stroke="#fff" stroke-width="5"/>'],
+start:["#fff","#ffe2bd",'<path d="M24 9l4.5 10 11 1-8 7.500 2.500 11-10-6-10 6 2.500-11-8-7.500 11-1z" fill="#d96c0a"/>']};
+let nr=0;
+function pix(n){const [a,b,p]=IC[n],id="g"+(++nr),t=el("template");
+ t.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true"><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><rect x="3" y="3" width="42" height="42" rx="10" fill="url(#${id})"/><path d="M6 14q1-8 9-8h18q8 0 9 8-18 9-36 0z" fill="#fff" opacity=".28"/>${p}</svg>`;return t.content.firstChild}
+const SLEUTEL="portfolio-desktop";
+const leeg=()=>({over:false,terug:false,projecten:false,loopbaan:false,net:false,contact:false,klaar:false});
+let S=leeg();try{Object.assign(S,JSON.parse(localStorage.getItem(SLEUTEL)))}catch(e){}
+const bewaar=()=>{try{localStorage.setItem(SLEUTEL,JSON.stringify(S))}catch(e){}};
+let held=false,z=10,tt;
+function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,4000)}
+function win(id,titel,vul){
+ let w=$("w-"+id);if(w){w.hidden=false;w.style.zIndex=++z;return w}
+ w=el("div",null,"win");w.id="w-"+id;w.setAttribute("role","dialog");w.setAttribute("aria-label",titel);
+ const kop=el("div",null,"kop"),taak=btn(titel,()=>{w.hidden=false;w.style.zIndex=++z}),x=btn("×",()=>sluit(id)),min=btn("_",()=>w.hidden=true),knoppen=el("div"),body=el("div",null,"in");x.setAttribute("aria-label","Sluit "+titel);min.setAttribute("aria-label","Minimaliseer "+titel);taak.id="t-"+id;$("taken").append(taak);const max=btn("□",()=>w.classList.toggle("max"));max.setAttribute("aria-label","Maximaliseer "+titel);knoppen.append(min,max,x);
+ kop.append(el("span",titel),knoppen);w.append(kop,body);$("desk").append(w);
+ const D=$("desk"),n=D.querySelectorAll(".win").length;
+ w.style.left=Math.max(8,Math.min(D.clientWidth-w.offsetWidth-8,104+n*24))+"px";w.style.top=(8+n*24)+"px";w.style.zIndex=++z;
+ w.addEventListener("pointerdown",()=>w.style.zIndex=++z);
+ kop.onpointerdown=e=>{if(e.target.closest("button")||w.classList.contains("max"))return;const dx=e.clientX-w.offsetLeft,dy=e.clientY-w.offsetTop;kop.setPointerCapture(e.pointerId);
+  kop.onpointermove=m=>{w.style.left=Math.max(60-w.offsetWidth,Math.min(D.clientWidth-60,m.clientX-dx))+"px";w.style.top=Math.max(0,Math.min(D.clientHeight-90,m.clientY-dy))+"px"};
+  kop.onpointerup=kop.onpointercancel=()=>kop.onpointermove=null};
+ kop.ondblclick=e=>{if(!e.target.closest("button"))max.click()};vul(body,w);return w}
+function sluit(id){$("w-"+id)?.remove();$("t-"+id)?.remove()}
+function vrij(k){if(!S[k]){S[k]=true;bewaar();teken()}
+ if(!S.klaar&&S.over&&S.projecten&&S.loopbaan&&S.contact){S.klaar=true;bewaar();setTimeout(()=>win("klaar","Gefeliciteerd",b=>b.append(el("p","Je hebt alles vrijgespeeld. Nu je toch zo goed kunt puzzelen: zullen we samenwerken?"),btn("Open mail",contact))),600)}}
+function teken(){
+ const lijst=[["doc","Leesmij.txt",lees],["wie","Over mij",over],[S.projecten?"map":"slot","Projecten",projecten],["term","Terminal",terminal],["bak","Prullenbak",bak],["net","Netwerk",netwerk],["mail","Mail",contact]];
+ if(S.terug&&!S.projecten)lijst.push(["sleutel","sleutel.key",pak]);
+ if(S.loopbaan)lijst.push(["loop","Loopbaan",loopbaan]);
+ $("icons").replaceChildren(...lijst.map(([i,n,f])=>{const b=el("button",null,"ic");b.append(pix(i),el("span",n));b.dataset.n=n;b.onclick=f;if(n==="sleutel.key"){if(held)b.classList.add("held");sleep(b)}return b}));
+ $("prog").textContent=["over","projecten","loopbaan","contact"].filter(k=>S[k]).length+"/4 ontdekt"}
+function pak(){held=!held;teken();if(held)toast("Je hebt de sleutel vast. Klik nu op Projecten.")}
+function sleep(b){b.onpointerdown=e=>{const sx=e.clientX,sy=e.clientY;let ver=false;b.setPointerCapture(e.pointerId);
+ b.onpointermove=m=>{const x=m.clientX-sx,y=m.clientY-sy;if(Math.hypot(x,y)>6)ver=true;if(ver){b.style.transform=`translate(${x}px,${y}px)`;b.style.position="relative";b.style.zIndex=8000}};
+ b.onpointerup=u=>{b.onpointermove=null;if(!ver)return;b.onclick=null;const r=$("icons").querySelector('[data-n="Projecten"]').getBoundingClientRect();
+  if(u.clientX>r.left&&u.clientX<r.right&&u.clientY>r.top&&u.clientY<r.bottom){held=true;projecten()}else teken()};
+ b.onpointercancel=teken}}
+function lees(){win("lees","Leesmij.txt",b=>b.append(el("p","Welkom op mijn computer. Er zijn 4 dingen over mij te ontdekken: wie ik ben, mijn projecten, mijn loopbaan en hoe je me bereikt."),el("p","Niet alles staat open. Kijk goed rond. Vast? Klik op Start en dan op Hint.")))}
+function over(){win("over","Over mij",b=>b.append(el("p","Hoi, ik ben Elwin, full-stack developer uit Utrecht. Ik maak webapps en API's, en ik hou van simpele oplossingen.")));vrij("over")}
+function bak(){win("bak","Prullenbak",function vul(b){b.replaceChildren();
+ if(S.terug){b.append(el("p","De prullenbak is leeg."));return}
+ b.append(el("p","sleutel.key (per ongeluk weggegooid)"),btn("Terugzetten",()=>{S.terug=true;bewaar();teken();vul(b);toast("sleutel.key staat weer op je bureaublad")}))})}
+function projecten(){
+ if(!S.projecten){if(!held){toast("Deze map zit op slot. Je hebt een sleutel nodig.");return}held=false;vrij("projecten");teken();sluit("proj");toast("Slot open!")}
+ win("proj","Projecten",b=>projects.forEach((p,i)=>b.append(btn(p.naam,()=>win("p"+i,p.naam,d=>{d.append(el("p",p.tekst),el("p",p.tags.join(" · ")),el("p",p.meer));demos[i]?.(d)})))))}
+function loopbaan(){win("loop","Loopbaan",b=>jobs.forEach(([j,t,x])=>b.append(el("p",j+": "+t),el("p",x))))}
+function terminal(){win("term","Terminal",b=>{const t=el("div",null,"term"),o=el("div"),i=el("input");o.id="out";o.setAttribute("aria-live","polite");i.setAttribute("aria-label","Commando");i.autocapitalize="off";i.autocomplete="off";i.spellcheck=false;
+ const p=s=>{o.textContent+=s+"\n";o.scrollTop=o.scrollHeight};p("Typ help voor de commando's.");
+ i.onkeydown=e=>{if(e.key!=="Enter")return;const v=i.value.trim().toLowerCase().replace(/\s+/g," ");i.value="";if(!v)return;p("C:\\> "+v);
+  if(v==="help")p("ls            bestanden tonen\nls -a         ook verborgen bestanden\ncat <naam>    bestand openen\nclear         leegmaken");
+  else if(v==="ls")p("notities.txt");
+  else if(v==="ls -a"||v==="ls -la")p("notities.txt\n.loopbaan");
+  else if(v==="cat notities.txt")p("Mijn loopbaan heb ik verstopt. Verborgen bestanden beginnen met een punt.");
+  else if(v==="cat .loopbaan"){p("Gevonden! Het icoon staat nu op je bureaublad.");vrij("loopbaan");loopbaan()}
+  else if(v==="clear")o.textContent="";else p("Onbekend commando. Typ help.")};
+ t.append(o,i);b.append(t);setTimeout(()=>i.focus(),0)})}
+function netwerk(){win("net","Netwerk",b=>{
+ if(S.net){b.append(el("p","Verbonden met internet."));return}
+ b.append(el("p","Geen verbinding. Sluit elke kabel aan op de poort met dezelfde naam: klik eerst een kabel, dan een poort."));
+ const g=el("div",null,"wires"),namen=["stroom","internet","server"],icoon=["Rood:","Blauw:","Groen:"];let kies=null,goed=0;const kabels=[],poorten=[];
+ namen.forEach((n,i)=>{const k=btn(icoon[i]+" kabel "+n,()=>{kies=i;kabels.forEach((x,j)=>x.setAttribute("aria-pressed",j===i))});kabels[i]=k});
+ [2,0,1].forEach(i=>poorten.push(btn("poort "+namen[i],e=>{}))) ;
+ [2,0,1].forEach((i,r)=>{const q=poorten[r];q.onclick=()=>{if(kies===null)return toast("Kies eerst een kabel");if(kies!==i)return toast("Past niet. Probeer een andere poort.");
+   q.disabled=kabels[i].disabled=true;q.textContent="✓ "+namen[i];kabels[i].setAttribute("aria-pressed","false");kies=null;
+   if(++goed===3){S.net=true;bewaar();teken();toast("Verbonden! Open nu Mail.")}};g.append(kabels[r],q)});
+ b.append(g)})}
+function contact(){
+ if(!S.net){toast("Mail is offline. Controleer het netwerk.");return}
+ win("mail","Mail",b=>{const a=el("p",email);a.style.userSelect="all";b.append(el("p","Stuur me een bericht op:"),a,btn("Kopieer adres",e=>{const f=()=>{getSelection().selectAllChildren(a);toast("Geselecteerd, kopieer zelf")};navigator.clipboard?navigator.clipboard.writeText(email).then(()=>toast("Gekopieerd"),f):f()}))});vrij("contact")}
+const hint=()=>toast(!S.over?"Klik op Over mij.":!S.projecten?(S.terug?"Sleep de sleutel op de map Projecten (of klik eerst de sleutel, dan de map).":"Kijk eens in de Prullenbak."):!S.loopbaan?"Open de Terminal en typ: ls -a, daarna cat .loopbaan":!S.contact?(S.net?"Open Mail.":"Open Netwerk en sluit de kabels aan."):"Je hebt alles gevonden!");
+const reset=()=>{[...document.querySelectorAll(".win")].forEach(w=>sluit(w.id.slice(2)));S=leeg();bewaar();held=false;teken();lees()};
+function menu(open){$("menu").hidden=!open;$("start").setAttribute("aria-expanded",open)}
+$("start").prepend(pix("start"));$("start").onclick=()=>menu($("menu").hidden);
+[["Leesmij.txt",lees],["Terminal",terminal],["Netwerk",netwerk],["Hint",hint],["Opnieuw beginnen",reset],["Afsluiten",()=>{$("uit").hidden=false;$("aan").focus()}]].forEach(([n,f])=>$("items").append(btn(n,()=>{menu(false);f()})));
+[["doc","Leesmij openen",lees],["term","Terminal openen",terminal],["net","Netwerk openen",netwerk]].forEach(([i,n,f])=>{const b=btn("",f);b.append(pix(i));b.setAttribute("aria-label",n);b.title=n;$("snel").append(b)});
+document.addEventListener("pointerdown",e=>{if(!e.target.closest("#menu,#start"))menu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
+$("aan").onclick=()=>$("uit").hidden=true;
+(function(){const c=el("canvas"),D=$("desk");
+function teken(){const W=c.width=D.clientWidth||1200,H=c.height=D.clientHeight||800,x=c.getContext("2d");let z=11;const r=()=>(z=(z*16807)%2147483647)/2147483647;
+const g=x.createLinearGradient(0,0,0,H);["#070b24","#1b1c52","#4b2a6e","#a4527a"].forEach((k,i)=>g.addColorStop(i/3,k));x.fillStyle=g;x.fillRect(0,0,W,H);
+x.fillStyle="#fff";for(let i=0;i<W*H/6000;i++){x.globalAlpha=.3+r()*.7;x.fillRect(r()*W,r()*H*.6,2,2)}x.globalAlpha=1;
+x.fillStyle="#fdf1c4";x.beginPath();x.arc(W*.85,H*.14,Math.min(W,H)*.06,0,7);x.fill();
+const stad=(kleur,min,max,licht)=>{for(let a=-10;a<W;){const b=44+r()*70,h=H*(min+r()*(max-min)),top=H-40-h;x.fillStyle=kleur;x.fillRect(a,top,b,h+40);
+ for(let p=a+8;p<a+b-10;p+=14)for(let q=top+10;q<H-50;q+=18)if(r()<licht){x.fillStyle=r()<.8?"#ffd77a":"#8fe8ff";x.fillRect(p,q,6,8)}a+=b+4}};
+stad("#2a2058",.16,.38,.12);stad("#0c0d26",.07,.24,.22);
+const s=Math.min(W/8.5,110);x.textAlign="center";x.font="700 "+s+"px Tahoma,Verdana,sans-serif";x.shadowColor="#ff5fb8";x.shadowBlur=30;x.fillStyle="#fff";x.fillText("Elwin Mulder",W/2,H*.4);x.fillText("Elwin Mulder",W/2,H*.4);
+x.shadowColor="#3fe0ff";x.shadowBlur=14;x.font=s*.3+"px Tahoma,Verdana,sans-serif";x.fillText("software developer",W/2,H*.4+s*.6);
+D.style.backgroundImage="url("+c.toDataURL("image/jpeg",.92)+")"}
+teken();addEventListener("resize",teken)})();
+const tik=()=>$("clock").textContent=new Date().toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"});tik();setInterval(tik,10000);
+teken();if(!S.over)lees();
+</script>
